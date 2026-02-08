@@ -1,0 +1,395 @@
+.no-scroll {
+  overflow: hidden;
+}
+
+.navbar {
+  background-color: transparent;
+  padding: 16px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: none;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(41, 181, 220, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  width: 40px;
+  height: auto;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 8px;
+  transition: background 0.3s;
+  border-radius: 10px;
+}
+
+/* Nav item roll animation (clicked item only) */
+:root {
+  --nav-accent: white; /* theme orange - change if needed */
+}
+
+.nav-item {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 14px;
+  border-radius: 18px; /* more rounded */
+  display: inline-block;
+  background: white; /* default when not active */
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-item .label {
+  position: relative;
+  z-index: 2;
+  color: #111; /* default text color */
+  transition: color 0.25s ease;
+}
+
+/* Ensure nav labels start dark and become white on hover/active
+   Use higher-specificity selectors to avoid cascade issues */
+.nav-links .nav-item .label,
+.navbar-container .nav-links .nav-item .label {
+  color: #111 !important;
+}
+.nav-links .nav-item:hover .label,
+.nav-links .nav-item.animating .label,
+.nav-links .nav-item.active .label {
+  color: #fff !important;
+}
+
+/* Mobile nav: ensure <b> text is dark by default and white on hover/active */
+.mobile-menu .mobile-nav-item b { color: #111 !important; }
+.mobile-menu .mobile-nav-item:hover b,
+.mobile-menu .mobile-nav-item.animating b,
+.mobile-menu .mobile-nav-item.active b { color: #fff !important; }
+
+.nav-item::after {
+  /* rolling white layer that will animate bottom->top->out */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  background: #fff;
+  transform: translateY(100%);
+  z-index: 1;
+}
+
+@keyframes rollWhite {
+  0% { transform: translateY(100%); }
+  45% { transform: translateY(0%); }
+  100% { transform: translateY(-100%); }
+}
+
+.nav-item:hover::after,
+.nav-item.animating::after {
+  animation: rollWhite 0.5s ease-in-out forwards;
+}
+
+/* stronger lift + shadow on hover/animating for pop-up effect (match CTAs) */
+.nav-item:hover,
+.nav-item.animating {
+  transform: translateY(-14px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.28);
+  z-index: 30;
+}
+
+
+
+@keyframes labelColor {
+  0% { color: #111; }
+  45% { color: #111; }
+  100% { color: #fff; }
+}
+
+.nav-item:hover .label,
+.nav-item.animating .label {
+  animation: labelColor 0.5s ease-in-out forwards;
+}
+
+/* Final active state after click */
+.nav-item.active {
+  background: var(--nav-accent);
+}
+.nav-item.active .label {
+  color: #fff;
+}
+.nav-item.active::after {
+  transform: translateY(-100%);
+}
+
+
+
+/* Mobile menu items - full width buttons */
+.mobile-nav-item {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 6px 0;
+  border-radius: 14px; /* more rounded */
+  position: relative;
+  overflow: hidden;
+  background: white;
+  color: #111;
+  display: flex;
+  align-items: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.mobile-nav-item .w-5 { z-index: 2; }
+.mobile-nav-item b { z-index: 2; }
+.mobile-nav-item::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: #fff;
+  transform: translateY(100%);
+  z-index: 1;
+}
+.mobile-nav-item:hover::after,
+.mobile-nav-item.animating::after { animation: rollWhite 0.5s ease-in-out forwards; }
+.mobile-nav-item:hover b,
+.mobile-nav-item.animating b { animation: labelColor 0.5s ease-in-out forwards; }
+.mobile-nav-item.active { background: var(--nav-accent); color: #fff; }
+.mobile-nav-item.active::after { transform: translateY(-100%); }
+
+/* stronger pop-up on mobile items to match CTAs */
+.mobile-nav-item:hover,
+.mobile-nav-item.animating {
+  transform: translateY(-14px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.28);
+  z-index: 30;
+}
+
+
+
+/* CTA buttons (landing) - reuse rollWhite + labelColor */
+.cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  background: var(--cta-bg, #1e40af); /* default blue */
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.cta .label { position: relative; z-index: 2; display: inline-block; }
+.cta { /* enable hover pop-up: strong lift + shadow */
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(.2,.9,.3,1), box-shadow 0.22s cubic-bezier(.2,.9,.3,1);
+  background: var(--cta-bg, #1e40af);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.cta .label { position: relative; z-index: 1; display: inline-block; color: inherit; }
+
+/* strong pop-up on hover only (no click animation) */
+.cta:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.28);
+}
+
+/* Primary CTA keeps its blue and ends with white text */
+.cta-primary { --cta-bg: #2563eb; color: #fff; }
+
+/* Outline CTA: starts transparent with blue border and fills to blue on hover/click */
+.cta-outline { background: transparent; color: #cfe0ff; border: 2px solid #2563eb; }
+.cta-outline::after { background: #fff; }
+.cta-outline { color: inherit; }
+
+/* Ensure links inside look normal */
+.cta a { color: inherit; text-decoration: none; }
+
+/* lift + shadow on mobile items for pop-up */
+.mobile-nav-item:hover,
+.mobile-nav-item.animating {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.14);
+}
+
+/* make icons inherit text color and be more rounded */
+.nav-item svg,
+.mobile-nav-item svg,
+.nav-links svg {
+  color: currentColor !important;
+  background: rgba(0,0,0,0.04);
+  padding: 6px;
+  border-radius: 9999px; /* fully round */
+  margin-right: 8px;
+}
+
+.nav-links a:hover {
+  /* color: #d1d5db; */
+  background: #47444752;
+}
+
+.nav-links a:active {
+  color: #d1d5db; 
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 1052;
+}
+
+.hamburger-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.mobile-menu {
+  display: none;
+  background-color: rgba(19, 33, 61, 0.8);
+  padding: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  z-index: 1000;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+.mobile-menu a {
+  display: block;
+  color: white;
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+.mobile-menu a:hover {
+  color: #d1d5db;
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .mobile-menu.open {
+    display: block;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 10px 16px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .mobile-menu.open {
+    display: block;
+  }
+
+  .mobile-menu a {
+    padding: 14px 0;
+    font-size: 18px;
+  }
+
+  .logo-img {
+    width: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 8px 16px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+  }
+
+  .hamburger-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobile-menu a {
+    padding: 16px 0;
+    font-size: 16px;
+  }
+
+  .logo-img {
+    width: 30px;
+  }
+}
